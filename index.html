@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jaipur Code Crafters Online Academy</title>
+<meta name="description" content="Live online computer science classes: IB and IGCSE Computer Science for senior students, Scratch and Python for juniors aged 7 to 14.">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a friendly but serious school website, for parents and teens
+   IDEA interlocking code blocks: every course is a block that snaps onto the next
+   PICTURE a stack of snap-together blocks growing into a Python editor window
+   COLOUR white ground, ink, crafter blue leads, sunny yellow for juniors, coral accent
+   TYPE Lexend 800 display + Lexend text
+   LAYOUT hero title over a full-width picture band; senior blue band, junior yellow band, dates as a hanging list */
+:root{color-scheme:light;--bg:#ffffff;--ink:#1f2430;--soft:#525a68;--blue:#0a7fc0;--sky:#01a0e2;--mag:#c85399;--red:#e31e25;--org:#f0801e;--blueD:#e9f6fd;--yel:#fbf1f7;--yelD:#fdf5fa;--coral:#f0801e;--teal:#c85399;--line:#e2e5ea;--card:#ffffff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+img,svg{max-width:100%}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5.2vw,58px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:800}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+.draft{background:var(--coral);color:#fff;font-size:14px;text-align:center;padding:8px 16px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;padding:10px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;font-size:18px;margin-right:auto}
+.links{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}
+.links a{text-decoration:none;padding:8px 0}
+.links a:hover{color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border-radius:12px;font:600 16px Lexend,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.pri{background:var(--blue);color:#fff}
+.btn.pri:hover{background:#06679c}
+.btn.sec{border-color:currentColor}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.hero{padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.lede{font-size:18px;color:var(--soft);max-width:34em;margin-top:16px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.facts{display:grid;gap:12px}
+.fact{border-left:4px solid var(--sky);padding:4px 0 4px 14px}
+.fact b{display:block;font-size:17px}
+.fact span{color:var(--soft);font-size:15px}
+.fig{position:relative;margin-top:32px;aspect-ratio:1240/360;background:linear-gradient(180deg,var(--bg),#eef8fd)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.blue{background:var(--blueD);color:var(--ink);border-block:1px solid #cde9f8}
+.blue .course{border:1px solid #cde9f8}
+.blue .sub{color:var(--soft)}
+.yel{background:var(--yel);color:#1f2430;border-block:1px solid #f1d6e6}
+.yel .sub{color:#4b5b73}
+.yel .course{border:1px solid var(--line)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:32px}
+.sub{font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.course{background:var(--card);color:var(--ink);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px;position:relative}
+.course .tag{align-self:flex-start;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:#e1f3fc;color:#06679c}
+.yel .course .tag{background:#f8e3ef;color:#9c3a74}
+.course ul{margin:4px 0 0;padding-left:20px;color:var(--soft)}
+.course li{margin:3px 0}
+.price{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:15px}
+.price b{font-size:18px;white-space:nowrap}
+.note{font-size:14px;margin-top:18px}
+.qtr{font-size:15px;color:var(--soft);margin-top:-4px}
+.qtr b{color:var(--blue);white-space:nowrap}
+.feebar{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:14px;margin-bottom:28px}
+.feebar div{background:#fff;border:1px solid #cde9f8;border-radius:14px;padding:14px 18px}
+.feebar b{display:block;font-size:clamp(24px,3vw,30px);font-weight:800;color:var(--blue);line-height:1.1}
+.feebar span{font-size:14px;color:var(--soft)}
+.early{margin-top:22px;background:#fff;border:2px solid var(--org);border-radius:18px;padding:24px;text-align:center}
+.early .tag{display:inline-block;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:#fde9d8;color:#a24f08}
+.early h3{font-size:clamp(24px,3.4vw,36px);margin:12px 0 8px}
+.early .big{font-size:17px;color:var(--ink)}
+.early p{color:var(--soft);font-size:15px;margin-top:6px}
+.kicker{font-size:15px;font-weight:600;color:var(--blue);margin-bottom:8px}
+.yel .kicker{color:#9c3a74}
+.crash .kicker{color:#a24f08}
+.goal{margin-top:16px;padding:14px 18px;border-radius:12px;background:#e1f3fc;color:var(--ink)}
+.incl{margin:12px 0 0;padding-left:20px}
+.incl li{margin:3px 0}
+.incl.two{columns:2;column-gap:32px}
+.inclbox{margin-top:22px;background:#fff;border:1px solid #f1d6e6;border-radius:18px;padding:22px 24px}
+.grid3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.crash .course{border:1px solid var(--line);border-top:4px solid var(--org)}
+.crash .course .tag{background:#fde9d8;color:#a24f08}
+.ctitle{margin:28px 0 14px;font-size:22px}
+.ctitle:first-of-type{margin-top:0}
+.about{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:32px 56px;align-items:start}
+.side{display:grid;gap:16px}
+.namecard{background:var(--blueD);border-radius:18px;padding:20px 22px;border:1px solid #cde9f8}
+.namecard b{display:block;font-size:22px;font-weight:800;line-height:1.2}
+.namecard span{color:var(--soft);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips span{font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;background:#fff;border:1px solid #cde9f8;color:#06679c}
+.factlist{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.factlist li{display:flex;gap:14px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:14px}
+
+.factlist i{flex:none;width:12px;height:12px;border-radius:4px}
+.factlist b{display:block;font-size:16px}
+.factlist small{color:var(--soft);font-size:14px}
+.portrait{aspect-ratio:4/5;max-width:none;width:100%;border-radius:24px;background:#e1f3fc;position:relative;overflow:hidden;box-shadow:0 0 0 6px #e1f3fc}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.portrait svg{position:absolute;inset:0;width:100%;height:100%}
+.creds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.cred{border:1px solid var(--line);border-radius:14px;padding:16px}
+.cred b{display:block;font-size:17px}
+.cred span{color:var(--soft);font-size:15px}
+.about p+p{margin-top:12px}
+.dates{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.dates li{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:6px 24px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
+.day{font-weight:800;font-size:28px;line-height:1;white-space:nowrap}
+.day small{display:block;font-size:14px;font-weight:500;color:var(--soft);margin-top:6px}
+.dates h3{font-size:19px}
+.dates p{color:var(--soft);font-size:15px;margin-top:4px}
+.pill{font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.pill.s{background:var(--blue);color:#fff}
+.pill.j{background:#f8e3ef;color:#9c3a74}
+.pill.f{background:#fde9d8;color:#a24f08}
+.ph{margin-top:16px;padding:12px 16px;border-radius:12px;background:#f3f6fb;border:1px solid var(--line);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:s}
+.step{padding:20px;border-radius:16px;border:1px solid var(--line)}
+.step b{display:block;font-size:17px;margin-bottom:4px}
+.step span{color:var(--soft);font-size:15px}
+.enq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px}
+form{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+label{font-size:15px;font-weight:600;display:grid;gap:6px}
+input,select,textarea{font:16px Lexend,sans-serif;padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:84px;resize:vertical}
+.small{font-size:14px;color:var(--soft)}
+#out{display:none;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+#out.on{display:grid}
+#msg{white-space:pre-wrap;background:#f3f6fb;padding:12px;border-radius:10px;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{font-weight:600;cursor:pointer;min-height:28px}
+details p{color:var(--soft);margin-top:8px}
+footer{background:#f5f6f8;color:var(--soft);font-size:15px;border-top:4px solid;border-image:linear-gradient(90deg,var(--mag) 0 25%,var(--sky) 25% 60%,var(--red) 60% 80%,var(--org) 80%) 1}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:24px 40px}
+footer b{color:var(--ink);display:block;margin-bottom:6px}
+footer a{display:block;padding:3px 0}
+.legal{border-top:1px solid var(--line);margin-top:24px;padding-top:16px;font-size:14px;color:var(--soft)}
+.blk{transform-box:fill-box;transform-origin:center;animation:drop .7s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes drop{from{transform:translateY(-40px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.blk{animation:none}html{scroll-behavior:auto}}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.hero .top,.head,.about,.enq{grid-template-columns:minmax(0,1fr)}.portrait{max-width:420px}footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>div:first-child{grid-column:1/-1}}
+@media(max-width:600px){.incl.two{columns:1}.factlist{grid-template-columns:minmax(0,1fr)}.grid,.grid3,.creds{grid-template-columns:minmax(0,1fr)}.links{display:none}.dates li{grid-template-columns:5.2em minmax(0,1fr)}.dates .pill{grid-column:2;justify-self:start}.day{font-size:22px}}
+@media(max-width:420px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top">
+      <img src="logo.png" alt="Jaipur Code Crafters logo" width="44" height="41">
+      Jaipur Code Crafters
+    </a>
+    <div class="links">
+      <a href="#about">Founder</a><a href="#senior">Senior academy</a><a href="#crash">Crash courses</a><a href="#junior">Junior academy</a><a href="#batches">Free webinars</a><a href="#enquire">Enquire</a>
+    </div>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Jaipur Code Crafters Online Academy</h1>
+        <p class="lede">An online computer science academy founded and academically led by <b style="color:var(--ink)">Priyanka Chaudhary</b>, a certified IBDP and IGCSE Computer Science educator and former Software Developer at Oracle Financial Services Software. From a child’s first Scratch game to IBDP and IGCSE examinations, we develop confident programmers, independent thinkers and future-ready problem solvers.</p>
+        <div class="cta"><a class="btn pri" href="#senior">Explore programmes</a><a class="btn sec" href="#batches">Join a free webinar</a></div>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>Certified IBDP and IGCSE CS educator</b><span>Over a decade of teaching expertise</span></div>
+        <div class="fact" style="border-color:var(--coral)"><b>Former Software Developer</b><span>Oracle Financial Services Software</span></div>
+        <div class="fact" style="border-color:var(--teal)"><b>Ages 6 to 18, live online</b><span>Maximum six students in every group</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="fig" aria-label="Illustration: coloured code blocks snapping together into a Python editor">
+    <svg viewBox="0 0 1240 360" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      <defs>
+        <path id="bk" d="M0 8a8 8 0 0 1 8-8h22l8 8h24l8-8h190a8 8 0 0 1 8 8v44a8 8 0 0 1-8 8H70l-8 8H38l-8-8H8a8 8 0 0 1-8-8z"/>
+      </defs>
+      <ellipse cx="620" cy="352" rx="560" ry="14" fill="#1f2430" opacity=".08"/>
+      <g font-family="Lexend,sans-serif" font-weight="600" font-size="20" fill="#fff">
+        <g class="blk" style="animation-delay:.05s"><use href="#bk" x="150" y="96" fill="#c85399"/><text x="174" y="134">when flag clicked</text></g>
+        <g class="blk" style="animation-delay:.2s"><use href="#bk" x="150" y="156" fill="#f0801e"/><text x="174" y="194">repeat 10</text></g>
+        <g class="blk" style="animation-delay:.35s"><use href="#bk" x="180" y="216" fill="#0a7fc0"/><text x="204" y="254">move 10 steps</text></g>
+        <g class="blk" style="animation-delay:.5s"><use href="#bk" x="180" y="276" fill="#e31e25"/><text x="204" y="314">play sound pop</text></g>
+      </g>
+      <g opacity=".9"><path d="M470 210c60 0 70-60 130-60" fill="none" stroke="#0a7fc0" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/><path d="M592 140l14 10-14 10" fill="none" stroke="#0a7fc0" stroke-width="4" stroke-linecap="round"/></g>
+      <g>
+        <rect x="640" y="56" width="460" height="286" rx="16" fill="#1f2430"/>
+        <rect x="640" y="56" width="460" height="40" rx="16" fill="#2c3340"/><rect x="640" y="80" width="460" height="16" fill="#2c3340"/>
+        <circle cx="666" cy="76" r="6" fill="#e31e25"/><circle cx="686" cy="76" r="6" fill="#f0801e"/><circle cx="706" cy="76" r="6" fill="#c85399"/>
+        <text x="730" y="81" font-family="ui-monospace,Menlo,monospace" font-size="14" fill="#b8c4d6">game.py</text>
+        <g font-family="ui-monospace,Menlo,monospace" font-size="18">
+          <text x="668" y="134" fill="#7fd0f2">for</text><text x="708" y="134" fill="#fff">step</text><text x="760" y="134" fill="#7fd0f2">in</text><text x="790" y="134" fill="#f0801e">range(10):</text>
+          <text x="700" y="170" fill="#fff">robot.move(</text><text x="822" y="170" fill="#f6a868">10</text><text x="844" y="170" fill="#fff">)</text>
+          <text x="700" y="206" fill="#7fd0f2">if</text><text x="728" y="206" fill="#fff">robot.sees(star):</text>
+          <text x="732" y="242" fill="#fff">score +=</text><text x="830" y="242" fill="#f6a868">1</text>
+          <text x="668" y="278" fill="#8fa3bf"># IB · IGCSE · Junior Python</text>
+          <rect x="668" y="298" width="11" height="22" fill="#f0801e"><animate attributeName="opacity" values="1;0;1" dur="1.2s" repeatCount="indefinite"/></rect>
+        </g>
+      </g>
+      <g transform="translate(1110 230)">
+        <rect x="-6" y="40" width="64" height="72" rx="14" fill="#f0801e"/><rect x="-6" y="96" width="64" height="16" rx="8" fill="#c96a12"/>
+        <rect x="2" y="0" width="48" height="40" rx="10" fill="#0a7fc0"/><circle cx="16" cy="20" r="6" fill="#fff"/><circle cx="36" cy="20" r="6" fill="#fff"/><circle cx="17" cy="21" r="2.6" fill="#1f2430"/><circle cx="37" cy="21" r="2.6" fill="#1f2430"/>
+        <line x1="26" y1="0" x2="26" y2="-14" stroke="#1f2430" stroke-width="3"/><circle cx="26" cy="-17" r="5" fill="#e31e25"/>
+      </g>
+      <path d="M1060 120l6 14 15 2-11 10 3 15-13-7-13 7 3-15-11-10 15-2z" fill="#f0801e"/>
+    </svg>
+  </div>
+</header>
+
+<section class="band" id="about">
+  <div class="wrap about">
+    <aside class="side">
+      <div class="portrait"><img src="priyanka.jpg" alt="Priyanka Chaudhary, founder of Jaipur Code Crafters Online Academy" width="560" height="700" loading="lazy"></div>
+      <div class="namecard"><b>Priyanka Chaudhary</b><span>Founder and Academic Lead, Jaipur Code Crafters Online Academy</span>
+        <div class="chips"><span>IBDP CS SL &amp; HL</span><span>IGCSE CS</span><span>Python</span><span>Java</span><span>Scratch</span><span>SQL</span></div></div>
+
+      <a class="btn pri" href="https://www.linkedin.com/in/priyanka-chaudhary-13799421b" target="_blank" rel="noopener">View Priyanka’s LinkedIn profile</a>
+    </aside>
+    <div>
+      <p class="kicker">About the founder</p>
+      <h2>Learn from Industry Experience. Excel with Academic Expertise.</h2>
+      <p class="sub" style="margin-top:14px"><b>Priyanka Chaudhary</b> is a certified IBDP and IGCSE Computer Science educator and a former Software Developer at <b>Oracle Financial Services Software</b>, bringing together professional software development experience and over a decade of teaching expertise.</p>
+      <p>Her distinctive strength lies in bridging the gap between academic learning and real-world computing. With an in-depth understanding of IB and Cambridge assessment frameworks, subject requirements, command terms and marking criteria, she helps students develop not only the knowledge required to achieve outstanding academic results but also the programming skills and computational thinking needed beyond the classroom.</p>
+      <p>As the founder of <b>Jaipur Code Crafters Online Academy</b>, Priyanka is driven by a clear vision: to make high-quality computer science education accessible, engaging and meaningful for every learner — from young beginners discovering the world of coding to senior students preparing for IBDP, IGCSE and international examinations.</p>
+      <p>Her teaching philosophy goes beyond memorising concepts or practising examination questions. Students are encouraged to think logically, solve problems independently, write efficient and structured code, develop practical projects and communicate their technical understanding with confidence.</p>
+      <h3 style="margin-top:22px">A Personal Commitment to Every Learner</h3>
+      <p style="margin-top:8px">Priyanka personally leads the academy's senior-level programmes, ensuring academic depth, structured preparation and individual attention. Junior programmes follow a carefully designed curriculum developed under her academic guidance, with regular progress updates to parents to ensure transparency, consistency and measurable learning outcomes.</p>
+      <p class="goal">At Jaipur Code Crafters, the goal is simple: <b>to develop confident programmers, independent thinkers and future-ready problem solvers.</b></p>
+      <ul class="factlist">
+        <li><i style="background:var(--sky)"></i><div><b>Over a decade of teaching</b><small>IBDP and IGCSE Computer Science</small></div></li>
+        <li><i style="background:var(--org)"></i><div><b>Industry experience</b><small>Software Developer, Oracle Financial Services Software</small></div></li>
+        <li><i style="background:var(--mag)"></i><div><b>Ages 6 to 18</b><small>From first Scratch game to final examinations</small></div></li>
+        <li><i style="background:var(--red)"></i><div><b>Small, live batches</b><small>Maximum six students, every class online</small></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band blue" id="senior">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="kicker">Division A · Personally taught by Priyanka</p><h2>Senior Computer Science Academy</h2></div>
+      <p class="sub">For Grades 9 to 12, ages approximately 14 to 18. Programmes taught paper by paper, following the latest IB (first assessment 2027) and Cambridge syllabuses. Maximum six students per batch. One-to-one sessions are also available.</p>
+    </div>
+    <div class="feebar"><div><b>₹25,000</b><span>for 24 classes, twice a week, any Senior Academy programme</span></div><div><b>5% off</b><span>when you enrol by 5 December 2026</span></div></div>
+    <h3 class="ctitle">IB Diploma Computer Science (first assessment 2027)</h3>
+    <div class="grid3">
+      <article class="course"><span class="tag">IBDP · SL · Paper 1</span><h3>IB SL Paper 1 – Concepts &amp; Case Study</h3><p>Theme A concepts of computer science and the pre-released case study, taught in full for the Standard Level paper.</p><div class="price"><span> twice a week</span><b>Quarterly Fee : ₹25,000 </b></div></article>
+      <article class="course"><span class="tag">IBDP · SL · Paper 2</span><h3>IB SL Paper 2 – Computational Thinking</h3><p>Theme B computational thinking, problem-solving and programming in Java or Python, for the Standard Level paper.</p><div class="price"><span> twice a week</span><b>Quarterly Fee : ₹25,000 </b></div></article>
+      <article class="course"><span class="tag">IBDP · HL · Paper 1</span><h3>IB HL Paper 1 – Concepts &amp; Case Study</h3><p>Theme A concepts and the case study in full Higher Level depth, including machine learning and the extended HL topics.</p><div class="price"><span> twice a week</span><b>Quarterly Fee : ₹25,000 </b></div></article>
+      <article class="course"><span class="tag">IBDP · HL · Paper 2</span><h3>IB HL Paper 2 – Computational Thinking</h3><p>Theme B problem-solving and programming, including HL object-oriented programming and abstract data types.</p><div class="price"><span>twice a week</span><b>Quarterly Fee : ₹25,000 </b></div></article>
+    </div>
+    <h3 class="ctitle">IGCSE Computer Science</h3>
+    <div class="grid3">
+      <article class="course"><span class="tag">IGCSE · Paper 1</span><h3>IGCSE Paper 1 – Computer Systems</h3><p>Data representation, transmission, hardware, software, the internet, cyber security and emerging technologies.</p><div class="price"><span>twice a week</span><b>Quarterly Fee : ₹25,000 </b></div></article>
+      <article class="course"><span class="tag">IGCSE · Paper 2</span><h3>IGCSE Paper 2 – Algorithms, Programming &amp; Logic</h3><p>Algorithm design, pseudocode, trace tables, programming, databases and SQL, and Boolean logic.</p><div class="price"><span>twice a week</span><b>Quarterly Fee : ₹25,000 </b></div></article>
+    </div>
+    <p class="note sub">Fees are tentative. Each programme is ₹25,000 for 24 live classes, twice a week.</p>
+    <div class="grid" style="margin-top:22px">
+      <article class="course"><span class="tag">IBDP · Tentative class schedule</span><h3>Choose your IBDP batch</h3><ul><li><b>Batch 1:</b> Saturday &amp; Sunday</li><li><b>Batch 2:</b> Tuesday &amp; Thursday</li><li>Two live classes per week</li><li>Class timings will be confirmed based on enrolment and student availability</li></ul></article>
+      <article class="course"><span class="tag">IGCSE · Tentative class schedule</span><h3>Choose your IGCSE batch</h3><ul><li><b>Batch 1:</b> Saturday &amp; Sunday</li><li><b>Batch 2:</b> Wednesday &amp; Friday</li><li>Two live classes per week</li><li>Class timings will be confirmed based on enrolment and student availability</li></ul></article>
+    </div>
+    <div class="early"><span class="tag">Early bird enrolment offer</span><h3>Get 5% OFF your Senior Academy course fee</h3><p class="big">Enrol on or before <b>5 December 2026</b> to claim your early bird discount.</p><p>Offer applies to Senior Academy term programmes. Limited seats available; maximum six students per batch.</p></div>
+    <h3 class="ctitle" style="margin-top:40px">Assessment guidance and personal support</h3>
+    <div class="grid">
+      <article class="course"><span class="tag">IB Internal Assessment</span><h3>IB Internal Assessment – Computational Solution Mentoring</h3><p>Turn an idea into a well-planned computational solution. Receive structured guidance on problem specification, planning, system design, development evidence and evaluation while maintaining independent student authorship.</p><ul><li>Problem identification and feasibility review</li><li>Success criteria and computational thinking</li><li>Planning and development feedback</li><li>Criterion-wise review and improvement recommendations</li></ul><div class="price"><span>4 individual sessions</span><b>₹6,000</b></div></article>
+      <article class="course"><span class="tag">IB Extended Essay</span><h3>IB Computer Science Extended Essay Guidance</h3><p>Develop a focused research question and a structured academic investigation in Computer Science. Learn to select appropriate sources, establish a methodology, analyse findings and improve the quality of academic writing.</p><div class="price"><span>5 individual sessions</span><b>₹10,000</b></div></article>
+      <article class="course"><span class="tag">Mock examinations</span><h3>Examination Masterclasses: Mock Examination &amp; Answer Evaluation</h3><p>Prepare strategically for school examinations and final assessments. Practise timed questions, understand command terms, identify common mistakes and improve the precision of written answers.</p><div class="price"><span>4 sessions</span><b>₹5,000</b></div></article>
+      <article class="course"><span class="tag">One to one</span><h3>One-to-one Personal Coaching</h3><p>Individually scheduled sessions built around one student’s goals, gaps and timetable, for IBDP SL, HL or IGCSE.</p><div class="price"><span>Per hour</span><b>₹2,500</b></div></article>
+    </div>
+    <p class="note sub">Families outside India are quoted in USD or AED on request.</p>
+  </div>
+</section>
+
+<section class="band crash" id="crash">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="kicker">Division B · Seasonal intensive programmes</p><h2>IB and IGCSE Crash Courses: exam preparation without the guesswork</h2></div>
+      <div><p class="sub" style="color:var(--soft)">Our intensive crash courses are designed for students who want focused preparation before their examinations. Each programme concentrates on the relevant syllabus, common question patterns, examination technique and timed practice.</p>
+      <ul class="incl"><li>Topic-wise revision material</li><li>Structured model answers</li><li>Timed examination practice</li><li>Personalised feedback</li><li>Final revision checklist</li></ul></div>
+    </div>
+    <h3 class="ctitle">IB Diploma Computer Science (May 2027 examinations)</h3>
+    <div class="grid3">
+      <article class="course"><span class="tag">HL · Paper 1</span><h3>IB HL Paper 1 – Concepts &amp; Case Study</h3><p>Theme A concepts and the case study, covered in depth at Higher Level, with practice on HL-length papers.</p><div class="price"><span>20 hours</span><b>₹20,000</b></div></article>
+      <article class="course"><span class="tag">HL · Paper 2</span><h3>IB HL Paper 2 – Computational Thinking</h3><p>Theme B computational thinking, problem-solving and programming, including the additional HL content.</p><div class="price"><span>20 hours</span><b>₹20,000</b></div></article>
+      <article class="course"><span class="tag">SL · Paper 1</span><h3>IB SL Paper 1 – Concepts &amp; Case Study</h3><p>Theme A concepts and the case study, focused on exactly what the Standard Level paper assesses.</p><div class="price"><span>15 hours</span><b>₹15,000</b></div></article>
+      <article class="course"><span class="tag">SL · Paper 2</span><h3>IB SL Paper 2 – Computational Thinking</h3><p>Theme B computational thinking and programming, practised under Standard Level timings.</p><div class="price"><span>15 hours</span><b>₹15,000</b></div></article>
+    </div>
+    <h3 class="ctitle">IGCSE Computer Science</h3>
+    <div class="grid3">
+      <article class="course"><span class="tag">IGCSE · Paper 1</span><h3>IGCSE Paper 1 – Computer Systems</h3><p>Data representation, hardware, networks, security and emerging technologies, with the precise wording that earns marks.</p><div class="price"><span>15 hours</span><b>₹15,000</b></div></article>
+      <article class="course"><span class="tag">IGCSE · Paper 2</span><h3>IGCSE Paper 2 – Algorithms &amp; Programming</h3><p>Pseudocode, trace tables, logic gates, SQL and the extended programming scenario question.</p><div class="price"><span>15 hours</span><b>₹15,000</b></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="band yel" id="junior">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="kicker">Division C · Designed for long-term learning</p><h2>Junior Coding Academy</h2></div>
+      <p class="sub">A progressive curriculum for ages 6 to 14: students complete one level before moving to the next, from visual coding in Scratch to writing real Python.</p>
+    </div>
+    <div class="grid">
+      <article class="course"><span class="tag">Level 1 · Ages 6 to 10</span><h3>Scratch Game Design</h3><p>Introduce children to programming through colourful visual coding. Students create animations, interactive stories, quizzes and games while learning loops, events, conditions and logical thinking.</p><ul><li>Projects: chase game, interactive quiz, animated story and platformer</li></ul><div class="price"><span>24 classes · 3 months</span><b>₹8,000</b></div></article>
+      <article class="course"><span class="tag">Level 2 · Ages 10 to 14</span><h3>Junior Python Programming</h3><p>Move beyond block-based programming and start writing real Python code. Students learn variables, conditions, loops, functions and lists through practical programming exercises.</p><ul><li>Projects: number guessing game, quiz application, calculator and interactive adventure</li></ul><div class="price"><span>24 classes · 3 months</span><b>₹9,000</b></div></article>
+    </div>
+    <div class="inclbox">
+      <h3>Every junior programme includes</h3>
+      <ul class="incl two"><li>24 live classes, twice a week</li><li>One-hour sessions</li><li>Maximum six students</li><li>Course material and practice assignments</li><li>Three to four practical projects</li><li>Weekly parent progress updates</li><li>Final student project presentation</li><li>Jaipur Code Crafters completion certificate</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="batches">
+  <div class="wrap">
+    <div class="head"><h2>Free webinars in December 2026</h2><p class="sub" style="color:var(--soft)">Experience how we teach before you enrol. Live on Zoom, Indian Standard Time. Seats are limited.</p></div>
+    <ol class="dates" id="dates"></ol>
+    <!-- Batch dates are set in the BATCHES list near the end of this file. -->
+    <p class="ph">Message us on WhatsApp to reserve a free seat. Programme start dates are shared on enquiry.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2 style="margin-bottom:24px">How joining works</h2>
+    <div class="steps">
+      <div class="step"><b>1. Enquire</b><span>Send a WhatsApp message with the student’s age, grade and board.</span></div>
+      <div class="step"><b>2. Free webinar or call</b><span>Meet Priyanka, ask questions and find the right programme for the student.</span></div>
+      <div class="step"><b>3. Pick a batch</b><span>Choose a time, pay securely online, and get the class link.</span></div>
+      <div class="step"><b>4. Track progress</b><span>Weekly updates for parents and a report at the end of each course.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="enquire" style="background:#f3f6fb">
+  <div class="wrap enq">
+    <div>
+      <h2>Enquire or reserve a free webinar seat</h2>
+      <p class="sub" style="margin-top:14px">Fill this in and it writes a WhatsApp message for you to send. Nothing is saved on this website.</p>
+      <div style="margin-top:28px">
+        <details><summary>Are classes live or recorded?</summary><p>Live on Zoom, at fixed times. Students get notes and practice work after each class.</p></details>
+        <details><summary>Can students outside India join?</summary><p>Yes. Batch times suit families in the Gulf, Singapore and Europe too, and fees can be quoted in USD or AED.</p></details>
+        <details><summary>What does my child need?</summary><p>A laptop or desktop with a webcam and a stable internet connection. Tablets work for Scratch only.</p></details>
+        <details><summary>How do I pay?</summary><p>Through a secure online payment link sent on enrolment. We never ask for card details on WhatsApp.</p></details>
+      </div>
+    </div>
+    <form id="f" novalidate>
+      <label for="pname">Parent or student name<input id="pname" autocomplete="name" placeholder="e.g. Anita Sharma"></label>
+      <label for="course">Course<select id="course">
+        <option>IB SL Paper 1</option><option>IB SL Paper 2</option><option>IB HL Paper 1</option><option>IB HL Paper 2</option><option>IGCSE Paper 1</option><option>IGCSE Paper 2</option><option>IB IA Mentoring</option><option>CS Extended Essay Guidance</option><option>Mock Examination &amp; Answer Evaluation</option><option>One-to-one Coaching</option><option>IB HL crash course</option><option>IB SL crash course</option><option>IGCSE crash course</option><option>Scratch Game Design (6 to 10)</option><option>Junior Python Programming (10 to 14)</option><option>Free webinar</option></select></label>
+      <label for="grade">Grade or age<input id="grade" placeholder="e.g. Grade 11, or age 9"></label>
+      <label for="note">Anything we should know? (optional)<textarea id="note" placeholder="Preferred days or time zone"></textarea></label>
+      <p class="small">Please do not share a child’s full name, school or photos here. A parent should send the message for students under 18.</p>
+      <button class="btn pri" type="submit">Write my WhatsApp message</button>
+      <div id="out" aria-live="polite">
+        <div id="msg"></div>
+        <div class="row"><button class="btn sec" type="button" id="copy">Copy message</button><a class="btn pri" id="wa" href="#" target="_blank" rel="noopener">Open WhatsApp</a></div>
+        <p class="small" id="copied"></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div><b>Jaipur Code Crafters Online Academy</b><p>An online computer science academy for ages 6 to 18: IBDP and IGCSE Computer Science, Scratch and Python. Founded and academically led by Priyanka Chaudhary.</p></div>
+    <div><b>Contact</b><a href="https://wa.me/919079920731" target="_blank" rel="noopener">WhatsApp: +91 90799 20731</a><a href="mailto:jaipurcodecrafters@gmail.com">Email: jaipurcodecrafters@gmail.com</a></div>
+    <div><b>Explore</b><a href="#about">Founder</a><a href="#senior">Senior academy</a><a href="#crash">Crash courses</a><a href="#junior">Junior academy</a><a href="#batches">Free webinars</a><a href="https://www.linkedin.com/in/priyanka-chaudhary-13799421b" target="_blank" rel="noopener">LinkedIn</a><a href="privacy.html">Privacy policy</a><a href="refund.html">Refund policy</a><a href="terms.html">Terms</a></div>
+  </div>
+  <div class="wrap"><p class="legal" style="grid-column:1/-1">© 2026 Jaipur Code Crafters Online Academy. We collect only what a parent sends us to arrange classes, never sell it, and delete it on request. IB and IGCSE are trademarks of their respective owners; Jaipur Code Crafters is an independent academy.</p></div>
+</footer>
+
+<script>
+{
+  /* EDIT BATCH DATES HERE. type: s = senior, j = junior, f = free. Dates are placeholders. */
+  const BATCHES = [
+    {d:"5 Dec", w:"Saturday", t:"Free webinar: Build your first game", x:"Juniors, ages 6 to 14 · 45 minutes · 11:00 am", type:"f", k:"Free"},
+    {d:"7 Dec", w:"Monday", t:"Free webinar: IBDP Computer Science Case Study (Section B)", x:"For May 2027 candidates · 90 minutes · 6:00 pm", type:"f", k:"Free"}
+  ];
+  const WHATSAPP = "919079920731"; /* WhatsApp number, digits only, with 91 country code */
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  document.getElementById("dates").innerHTML = BATCHES.map(b =>
+    `<li><div class="day">${esc(b.d)}<small>${esc(b.w)}</small></div><div><h3>${esc(b.t)}</h3><p>${esc(b.x)}</p></div><span class="pill ${esc(b.type)}">${esc(b.k)}</span></li>`).join("");
+
+  const f = document.getElementById("f"), out = document.getElementById("out"), msg = document.getElementById("msg"), wa = document.getElementById("wa"), copied = document.getElementById("copied");
+  f.addEventListener("submit", e => {
+    e.preventDefault();
+    const v = id => document.getElementById(id).value.trim();
+    const text = `Hello Jaipur Code Crafters, I'd like to enquire.\nName: ${v("pname") || "-"}\nCourse: ${v("course")}\nGrade or age: ${v("grade") || "-"}` + (v("note") ? `\nNote: ${v("note")}` : "");
+    msg.textContent = text;
+    wa.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+    copied.textContent = "";
+    out.classList.add("on");
+  });
+  document.getElementById("copy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(msg.textContent); copied.textContent = "Copied. Paste it into WhatsApp."; }
+    catch (err) { copied.textContent = "Copy was blocked here. Select the message and copy it by hand."; }
+  });
+}
+</script>
+</body>
+</html>
